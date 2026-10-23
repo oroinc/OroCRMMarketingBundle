@@ -9,6 +9,7 @@ use Oro\Bundle\CampaignBundle\Form\Type\EmailCampaignType;
 use Oro\Bundle\CampaignBundle\Model\EmailCampaignSenderBuilder;
 use Oro\Bundle\SecurityBundle\Annotation\Acl;
 use Oro\Bundle\SecurityBundle\Annotation\AclAncestor;
+use Oro\Bundle\SecurityBundle\Annotation\CsrfProtection;
 use Oro\Bundle\UIBundle\Route\Router;
 use Oro\Component\MessageQueue\Client\MessageProducerInterface;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
@@ -153,6 +154,7 @@ class EmailCampaignController extends AbstractController
      *      group_name="",
      *      category="marketing"
      * )
+     * @CsrfProtection()
      *
      * @param EmailCampaign $emailCampaign
      * @param Request $request
