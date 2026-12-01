@@ -1,0 +1,11 @@
+config_importexport_fields:
+    excluded:
+        # Piwik token is a plain-text credential (nothing withholds it),
+        # and the host is where it's sent — both would leak on import
+        fields:
+            - oro_tracking.piwik_token_auth
+            - oro_tracking.piwik_host
+        # ui_only link to the tracking grid — nothing stored
+        # Keep the "wesite" typo: it must match the declaration
+        not_fields:
+            - oro_tracking.wesite_configuration
